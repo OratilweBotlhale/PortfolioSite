@@ -1,125 +1,41 @@
-# Oratilwe Radikeledi — Developer Portfolio
+# Oratilwe Radikeledi — Portfolio
 
-A bold, responsive personal portfolio for **Oratilwe Botlhale Radikeledi**, a full-stack developer, web designer and aspiring cloud architect based in Johannesburg, South Africa.
+Static HTML, CSS and JavaScript. No build step, no dependencies, no backend.
 
-The website presents my technical skills, professional experience, education, certifications and selected commercial and development projects.
+## Run locally
+Open `index.html`, or serve the folder: `python3 -m http.server 8000`.
 
-## Live Website
+## Edit content
+Almost everything is in `assets/js/data.js`: availability line, links, projects, skills, lab items, journey.
+The hero, About and contact wording are in `index.html`.
 
-[View the portfolio](https://oratilwebotlhale.github.io/PortfolioSite/)
+- **Résumé:** add the PDF to `assets/`, then set `site.resume: "assets/Oratilwe_CV.pdf"`.
+- **New project:** copy an entry in `projects`. Filters and case-study pages update themselves.
+- **Screenshot:** add `assets/img/name.webp` (1400px wide) and `name-sm.webp` (720px), then set `cover: "name"`
+  and `gallery: [{ src: "name", alt: "..." }]`.
+- **Missing details:** open any page with `?draft` (for example `index.html?draft`) to see gaps in Quick Look and case studies.
+- **AWS lab:** when it is real, add a project with `category: "cloud"` and fill `architecture`, `decisions`,
+  `security`, `deployment` and `cost`. Then update or replace the lab entry.
 
-## About Me
+## Writing longer case studies
+1. Open `project.html?id=ziltrex&draft` (use any project id). Every empty section shows the field to add.
+2. In `assets/js/data.js`, find that project and type between the quotes or brackets:
 
-I am an IT graduate, Junior Web Designer at Point B Agency and Founder and Lead Developer of Lumora Technologies. My work combines full-stack development, UI/UX design, AI-assisted development, database management and practical business problem-solving.
+       problem: "What the client needed, in two or three sentences.",
+       goals: ["First goal", "Second goal"],
+       challenges: ["What went wrong and how you solved it"],
 
-I am currently completing an Advanced Diploma in Information Technology at Vaal University of Technology, with a focus on artificial intelligence, advanced databases, UX design and emerging technologies.
+3. Save and refresh. Filled sections appear; empty ones stay hidden from visitors.
 
-## Portfolio Features
+Motion effects are in `assets/js/fx.js`; the neon styling is the last block of `styles.css`.
 
-- Bold dark interface with electric blue, purple and neon accents
-- Fully responsive desktop, tablet and mobile layouts
-- Animated hero section and code-inspired visual elements
-- Prominent technology and skills showcase
-- Commercial website portfolio with direct project links
-- Academic and independent development projects
-- Professional experience and education timeline
-- Direct GitHub, LinkedIn and email links
-- Downloadable PDF CV
-- Lightweight static build with no database or framework required
+## Deploy to GitHub Pages
+1. Back up the current site: `git checkout -b old-site && git push -u origin old-site && git checkout main`.
+2. In your `PortfolioSite` repository, replace `index.html` with this folder's contents.
+   `styles.css`, `script.js` and `README.txt` in the root are no longer used.
+3. Commit and push to `main`. In Settings → Pages, deploy from `main` / root.
 
-## Technology Stack
+If the address changes, update `og:url` and `og:image` in `index.html` and `project.html`.
 
-### Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-- Responsive web design
-
-### Development Experience
-
-- Python
-- PHP
-- Java
-- C#
-- PowerShell
-- MySQL
-- REST APIs
-
-### Design And Platforms
-
-- Figma
-- Canva
-- WordPress
-- WooCommerce
-- Shopify
-- Webflow
-
-### Cloud And Development Tools
-
-- AWS — currently learning
-- Azure — currently learning
-- Git
-- GitHub
-- DNS and deployment management
-
-## Project Structure
-
-```text
-PortfolioSite/
-├── index.html
-├── styles.css
-├── script.js
-├── Oratilwe_CV.pdf
-└── README.md
-```
-
-## Running The Website Locally
-
-This is a static website and does not require Node.js, a package manager, a database or a build process.
-
-1. Download or clone the repository.
-2. Open the project folder.
-3. Open `index.html` in a web browser.
-
-Alternatively, clone the repository with Git:
-
-```bash
-git clone https://github.com/OratilweBotlhale/PortfolioSite.git
-cd PortfolioSite
-```
-
-Then open `index.html` in your preferred browser.
-
-## Deploying With GitHub Pages
-
-1. Upload the project files to the repository's `main` branch.
-2. Open the repository on GitHub.
-3. Go to **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Select the `main` branch and the `/(root)` folder.
-6. Save the settings and wait for GitHub Pages to publish the website.
-
-The `index.html` file must remain in the repository root for this setup.
-
-## Updating The Portfolio
-
-- Edit page content in `index.html`.
-- Update colours, spacing and responsive styling in `styles.css`.
-- Update navigation and scroll animations in `script.js`.
-- Replace `Oratilwe_CV.pdf` with a newer CV while keeping the same filename, or update the CV links in `index.html`.
-
-## Contact
-
-- **Email:** [botlhaleradikeledi@gmail.com](mailto:botlhaleradikeledi@gmail.com)
-- **LinkedIn:** [Oratilwe Botlhale Radikeledi](https://www.linkedin.com/in/oratilwe-botlhale-radikeledi-1a133b292/)
-- **GitHub:** [OratilweBotlhale](https://github.com/OratilweBotlhale)
-- **Location:** Johannesburg, South Africa
-
-## Licence
-
-This portfolio and its original design are personal work belonging to Oratilwe Botlhale Radikeledi. The source code may be used and modified for personal portfolio purposes. Project content, personal information and branding should not be reused without permission.
-
----
-
-Designed and developed for Oratilwe Botlhale Radikeledi.
+## Known limits
+- Case studies share one page (`project.html?id=...`), so social previews show the generic card.
