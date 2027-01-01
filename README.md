@@ -38,4 +38,10 @@ Motion effects are in `assets/js/fx.js`; the neon styling is the last block of `
 If the address changes, update `og:url` and `og:image` in `index.html` and `project.html`.
 
 ## Known limits
-- Case studies share one page (`project.html?id=...`), so social previews show the generic card.
+- `project.html?id=...` still works and is the template for the project pages.
+
+## SEO
+- Each project has its own page, `work-<id>.html`. After adding or renaming a project, run `node tools/seo.js`.
+  This also rebuilds `sitemap.xml`.
+- If the site's address changes, update `BASE` in `tools/seo.js` and the URLs in `index.html` and `project.html`.
+- Submit `sitemap.xml` in Google Search Console.
